@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfólio — Meus Trabalhos</title>
+  <meta name="description" content="Portfólio simples com galeria de fotos e botão do WhatsApp para orçamento." />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #121820;
+      --muted: #9fb0c0;
+      --text: #e6eef6;
+      --brand: #25D366; /* WhatsApp */
+      --accent: #4eb3ff;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text); background: radial-gradient(1200px 600px at 70% -10%, #12263b 0%, #0b0f14 40%);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+    /* Header / Hero */
+    header { display: grid; gap: 18px; align-items: center; grid-template-columns: 1fr; padding: 28px 0 10px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #7ad3ff);
+      display: grid; place-items: center; color: #001320; font-weight: 900;
+      box-shadow: 0 10px 30px rgba(78,179,255,.25);
+    }
+    h1 { margin: 0; font-size: clamp(1.4rem, 2.3vw, 2rem); letter-spacing: .2px; }
+    .subtitle { color: var(--muted); margin: 0; font-size: .98rem; }
+
+    .ctaRow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .btn { border: 0; cursor: pointer; border-radius: 14px; padding: 12px 16px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    .btn.whatsapp { background: var(--brand); color: #04230f; }
+    .btn.secondary { background: #1a2330; color: var(--text); }
+    .btn svg { width: 20px; height: 20px; }
+
+    /* Gallery */
+    .sectionTitle { font-size: 1.2rem; margin: 26px 0 10px; color: #cde3f9; font-weight: 800; letter-spacing: .3px; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 680px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 980px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .card { position: relative; overflow: hidden; border-radius: 16px; background: var(--card); }
+    .card img { width: 100%; height: 100%; display: block; object-fit: cover; aspect-ratio: 1 / 1; filter: saturate(1.05) contrast(1.02); transition: transform .35s ease; }
+    .card:hover img { transform: scale(1.04); }
+    .tag { position: absolute; left: 10px; bottom: 10px; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); color: #e9f4ff; padding: 6px 10px; border-radius: 999px; font-size: .82rem; }
+
+    /* Lightbox */
+    dialog#viewer { border: 0; padding: 0; margin: 0; width: 100%; max-width: none; height: 100%; background: rgba(7,12,18,.9); }
+    .viewerInner { height: 100%; display: grid; grid-template-rows: auto 1fr auto; }
+    .viewerToolbar { display: flex; justify-content: space-between; align-items: center; padding: 12px; }
+    .viewerToolbar .btn { border-radius: 999px; padding: 10px 14px; box-shadow: none; }
+    .viewerStage { display: grid; place-items: center; padding: 16px; }
+    .viewerStage img { max-width: 96%; max-height: 86vh; border-radius: 14px; }
+    .viewerCaption { text-align: center; color: var(--muted); padding: 0 10px 18px; font-size: .95rem; }
+
+    footer { margin: 42px 0 10px; color: var(--muted); font-size: .9rem; text-align: center; }
+
+    /* Small niceties */
+    .pill { display: inline-flex; align-items: center; gap: 8px; background: #142032; color: #cbe0f9; padding: 8px 12px; border-radius: 999px; font-size: .88rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">MR</div>
+        <div>
+          <h1>Meus Trabalhos — Portfólio</h1>
+          <p class="subtitle">Móveis sob medida • Estruturas metálicas • Acabamentos</p>
+          <div class="ctaRow">
+            <a id="waBtn" class="btn whatsapp" href="https://wa.me/5521959212585?text=Olá!%20Vim%20pelo%20seu%20portfólio%20e%20gostaria%20de%20um%20orçamento." target="_blank" rel="noopener">
+              Pedir orçamento no WhatsApp
+            </a>
+            <a class="btn secondary" href="#galeria">Ver galeria</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <p class="pill">✅ Atendimento no Rio de Janeiro • Prazo e qualidade garantidos</p>
+
+    <h2 id="galeria" class="sectionTitle">Galeria de fotos</h2>
+
+    <div class="grid" id="grid">
+      <figure class="card">
+        <img src="imagens/foto1.jpg" alt="Cozinha planejada com acabamento em MDF" loading="lazy" data-full="imagens/foto1.jpg" />
+        <figcaption class="tag">Cozinha planejada</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="imagens/foto2.jpg" alt="Suporte metálico para monitor de estúdio" loading="lazy" data-full="imagens/foto2.jpg" />
+        <figcaption class="tag">Suporte metálico</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="imagens/foto3.jpg" alt="Mesa de estúdio sob medida" loading="lazy" data-full="imagens/foto3.jpg" />
+        <figcaption class="tag">Mesa sob medida</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="imagens/foto4.jpg" alt="Painel ripado com iluminação" loading="lazy" data-full="imagens/foto4.jpg" />
+        <figcaption class="tag">Painel ripado</figcaption>
+      </figure>
+    </div>
+
+    <footer>
+      © <span id="year"></span> — Portfólio Profissional. Todos os direitos reservados.
+    </footer>
+  </div>
+
+  <dialog id="viewer">
+    <div class="viewerInner">
+      <div class="viewerToolbar">
+        <button class="btn secondary" id="closeViewer" aria-label="Fechar">Fechar</button>
+        <a id="viewerWhats" class="btn whatsapp" href="https://wa.me/5521959212585?text=Olá!%20Vim%20pelo%20seu%20portfólio%20e%20gostaria%20de%20um%20orçamento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+      <div class="viewerStage"><img id="viewerImg" alt="Foto ampliada" /></div>
+      <div class="viewerCaption" id="viewerCaption">&nbsp;</div>
+    </div>
+  </dialog>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const viewer = document.getElementById('viewer');
+    const viewerImg = document.getElementById('viewerImg');
+    const viewerCaption = document.getElementById('viewerCaption');
+    const closeViewer = document.getElementById('closeViewer');
+
+    document.getElementById('grid').addEventListener('click', (e) => {
+      const img = e.target.closest('img');
+      if (!img) return;
+      const full = img.dataset.full || img.src;
+      viewerImg.src = full;
+      viewerCaption.textContent = img.alt || '';
+      viewer.showModal();
+    });
+
+    closeViewer.addEventListener('click', () => viewer.close());
+
+    viewer.addEventListener('click', (e) => {
+      const dialogRect = viewer.getBoundingClientRect();
+      const clickedInDialog = (
+        e.clientX >= dialogRect.left && e.clientX <= dialogRect.right &&
+        e.clientY >= dialogRect.top && e.clientY <= dialogRect.bottom
+      );
+      if (!clickedInDialog) viewer.close();
+    });
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') viewer.close(); });
+  </script>
+</body>
+</html>
